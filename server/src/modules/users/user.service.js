@@ -107,7 +107,9 @@ export const getAllUsers = async ({
   const currentPage = Math.max(1, Number(page) || 1);
   const pageSize = Math.min(100, Math.max(1, Number(limit) || 10));
 
-  const filter = {};
+  const filter = {
+    isEmailVerified: true,
+  };
 
   if (role) {
     filter.role = role;

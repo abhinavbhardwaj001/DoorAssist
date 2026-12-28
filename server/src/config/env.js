@@ -21,11 +21,9 @@ const env = {
 
   cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET,
 
-  brevoSmtpUser: process.env.BREVO_SMTP_USER,
-
-  brevoSmtpKey: process.env.BREVO_SMTP_KEY,
-
   brevoSenderEmail: process.env.BREVO_SENDER_EMAIL,
+
+  brevoApiKey: process.env.BREVO_API_KEY,
 
   geminiApiKey: process.env.GEMINI_API_KEY,
 };
@@ -52,7 +50,7 @@ if (
   );
 }
 
-if (!env.brevoSmtpUser || !env.brevoSmtpKey || !env.brevoSenderEmail) {
+if (!env.brevoSenderEmail || !env.brevoApiKey) {
   throw new Error("Brevo environment variables are missing from the .env file");
 }
 
