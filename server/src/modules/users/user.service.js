@@ -53,8 +53,8 @@ export const getAdminDashboardStats = async () => {
     cancelledBookings,
     totalReviews,
   ] = await Promise.all([
-    User.countDocuments(),
-    User.countDocuments({ status: "active" }),
+    User.countDocuments({ isEmailVerified: true }),
+    User.countDocuments({ status: "active", isEmailVerified: true }),
     User.countDocuments({ status: "suspended" }),
     User.countDocuments({ status: "blocked" }),
     ProviderProfile.countDocuments(),
